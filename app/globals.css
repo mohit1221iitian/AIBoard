@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0c0f14;
+  --foreground: #e6e9ef;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans), var(--font-exo2), system-ui, -apple-system;
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-orbitron), var(--font-exo2), var(--font-geist-sans);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #070910;
+    --foreground: #e6e9ef;
+  }
+}
+
+body {
+  background: radial-gradient(1200px 800px at 20% 10%, #0f1231 0%, transparent 60%),
+              radial-gradient(1000px 700px at 80% 20%, #042b35 0%, transparent 60%),
+              linear-gradient(180deg, #090b12 0%, #0b0f1a 100%);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* =====================
+   NEW for equal columns
+   ===================== */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 equal columns */
+  gap: 16px;
+  height: 100vh; /* full screen height or container height */
+}
+
+.output-column {
+  display: flex;
+  flex-direction: column;
+  height: 100%; /* full height of the grid cell */
+  min-height: 400px; /* adjust based on design */
+}
+
+.scroll-area {
+  flex: 1; /* take all available vertical space */
+  overflow-y: auto;
+  max-height: 100%; /* prevents overflow beyond column */
+}
+
+/* Glass + glow utilities */
+.glass {
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35), inset 0 0 0 1px rgba(255,255,255,0.06);
+}
+
+.neon-border {
+  position: relative;
+}
+.neon-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(90deg, #5b9dff, #8a5bff, #27e6f5);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.hologram {
+  position: relative;
+}
+.hologram::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(120deg, rgba(91,157,255,0.18), rgba(39,230,245,0.08));
+  filter: blur(18px);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Ripple */
+.ripple {
+  position: relative;
+  overflow: hidden;
+}
+.ripple:active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255,255,255,0.25) 10%, transparent 11%) center/10px 10px;
+  animation: ripple 600ms ease-out;
+}
+@keyframes ripple { from { opacity: 1; } to { opacity: 0; } }
+
+/* Reveal animations */
+.reveal-up { animation: revealUp 500ms ease-out both; }
+@keyframes revealUp {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.fade-in {
+  animation: fadeIn 500ms ease-out both;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Scrollbars */
+.scroll-area::-webkit-scrollbar { width: 10px; }
+.scroll-area::-webkit-scrollbar-thumb { background: linear-gradient(#5b9dff, #8a5bff); border-radius: 8px; }
+.scroll-area { scrollbar-color: #6c83ff transparent; scrollbar-width: thin; }
+
+/* Parallax bg container */
+.parallax {
+  perspective: 1000px;
+}
+
+/* Futuristic placeholder typing effect */
+.placeholder-typing::placeholder {
+  color: #7e8bcb;
+  opacity: 0.9;
+}
+
+/* =====================
+   NEURAL NETWORK INTERFACE
+   ===================== */
+
+/* Neural background gradient */
+.bg-gradient-radial {
+  background: radial-gradient(ellipse at center, rgba(147, 51, 234, 0.1) 0%, rgba(59, 130, 246, 0.05) 50%, transparent 100%);
+}
+
+/* Neural node animations */
+@keyframes neural-pulse {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.4; }
+}
+
+.neural-node {
+  background: radial-gradient(circle, rgba(147, 51, 234, 0.2) 0%, transparent 70%);
+  border: 2px solid rgba(147, 51, 234, 0.3);
+  border-radius: 50%;
+  padding: 2rem;
+  backdrop-filter: blur(10px);
+}
+
+.neural-node-large {
+  background: radial-gradient(circle, rgba(147, 51, 234, 0.3) 0%, transparent 70%);
+  border: 3px solid rgba(147, 51, 234, 0.4);
+  border-radius: 50%;
+  padding: 3rem;
+  backdrop-filter: blur(15px);
+}
+
+.neural-selector {
+  box-shadow: 0 0 30px rgba(147, 51, 234, 0.2);
+}
+
+.neural-console {
+  box-shadow: 0 0 30px rgba(59, 130, 246, 0.2);
+}
+
+.neural-node-card {
+  box-shadow: 0 0 20px rgba(147, 51, 234, 0.1);
+}
+
+.neural-response-area {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(147, 51, 234, 0.3) transparent;
+}
+
+.neural-response-area::-webkit-scrollbar {
+  width: 6px;
+}
+
+.neural-response-area::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.neural-response-area::-webkit-scrollbar-thumb {
+  background: rgba(147, 51, 234, 0.3);
+  border-radius: 3px;
+}
+
+/* Vendor-specific pulse animations */
+.animate-pulse-blue {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  color: #3b82f6;
+}
+
+.animate-pulse-purple {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  color: #a855f7;
+}
+
+.animate-pulse-teal {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  color: #14b8a6;
+}
+
+.animate-pulse-green {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  color: #22c55e;
+}
+
+/* Synaptic connection animations */
+@keyframes synaptic-flow {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -10; }
+}
+
+.synaptic-line {
+  animation: synaptic-flow 2s linear infinite;
+}
